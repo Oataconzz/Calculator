@@ -81,7 +81,18 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs:
+    command:
+        python batch_runner.py data/normal.csv results.csv
+        python batch_runner.py data/mixed.csv mixed-results.csv
+    output:
+        Processed 6 records: 6 succeeded, 0 failed
+        Processed 8 records: 4 succeeded, 4 failed.
+                    Record 2: DIVISION_BY_ZERO
+                    Record 4: UNKNOWN_OPERATION
+                    Record 5: INVALID_NUMBER
+                    Record 8: INVALID_NUMBER
+    
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
