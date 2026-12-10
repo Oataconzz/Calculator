@@ -17,57 +17,56 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [dfecbe6fa71e633eecac8e66403226fa490f9dfa]
-
 - Reused lab files, tests and examples: [calculator.py,check.sh,test_calculator.py,readme,requirements,run.sh]
-
 - Feature branch and PR: [https://github.com/Oataconzz/Calculator/pull/2]
-
-- Self-review: 
-    reviewed previous commits for errors or unintentional changes, found none
+- Self-review: [reviewed previous commits for errors or unintentional changes,found none]
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: 
-    R1, test_process_calculation, test_calculator.py
+- Requirement and retained test: [R1,Batch_calc]
 
 - Expected result and actual failure: 
-    the file tests that the calculation uses valid opperators and numbers returning error codes when they dont
+    test_process_add() should return ("OK", 5.0, "") when adding "2" and "3".
 
-- Before/fix commits: [e6a94e11a2e0f9f576f04fe5f52a7dc02658db13]
-
-- Failing/passing local runs:
+- Before/fix commits: [dfecbe6fa71e633eecac8e66403226fa490f9dfa]
+- Failing/passing local runs: 
     FAILED test_calculator.py::test_process_calculation - AssertionError: assert ('OK', 1003.0, '') == ('ERROR', '',...VALID_NUMBER')
-
 - Failing/passing CI runs: 
-    https://github.com/Oataconzz/Calculator/actions/runs/48444297485/job/148803760465
-
+    https://github.com/Oataconzz/Calculator/actions/runs/48447959363/job/148816472913
 - CI diagnosis: 
-    -event 
-            push
-    -runner
-            Current runner version: '2.338.2'
-            Runner Image Provisioner
-            Operating System
-            Runner Image
-            GITHUB_TOKEN Permissions
-            Secret source: Actions
-            Cache mode: write
-            Prepare workflow directory
-            Prepare all required actions
-            Getting action download info
-            Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
-            Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
-            Complete job name: tests
-    -job
-            tests
-    -failed step
+    event
+        pull request
+    runner
+        1s
+        Current runner version: '2.338.2'
+        Runner Image Provisioner
+        Operating System
+        Runner Image
+        GITHUB_TOKEN Permissions
+        Secret source: Actions
+        Cache mode: write
+        Prepare workflow directory
+        Prepare all required actions
+        Getting action download info
+        Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+        Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+        Complete job name: tests
+    job
+        Complete job name: tests
+    failed step
+        =================================== FAILURES ===================================
+        _______________________________ test_process_add _______________________________
 
-    -log message
-
-- Cause and implementation fix: [explain what changed and why]
+        def test_process_add():
+        assert process_calculation("add", "2", "3") == ("OK", 5.0, "")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    log message
+        failing test
+- Cause and implementation fix:
+        the process functions had been writen incorrectly when we rewrote them the tests returned as expected
 
 ## 3. Repeatable checks and local hook
 
