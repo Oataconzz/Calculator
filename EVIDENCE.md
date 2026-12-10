@@ -19,7 +19,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: [dfecbe6fa71e633eecac8e66403226fa490f9dfa]
 - Reused lab files, tests and examples: [calculator.py,check.sh,test_calculator.py,readme,requirements,run.sh]
 - Feature branch and PR: [https://github.com/Oataconzz/Calculator/pull/2]
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: [reviewed previous commits for errors or unintentional changes,found none]
 
 ## 2. Test failure, diagnosis and fix
 
