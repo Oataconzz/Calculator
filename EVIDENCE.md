@@ -93,10 +93,21 @@ commit attempt has no new commit hash; identify its base commit and changes.
                     Record 5: INVALID_NUMBER
                     Record 8: INVALID_NUMBER
     
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag:
+     Build command: docker build -t calculator-batch:1.0 
+     Image tag: calculator-batch:1.0
+     Normal batch: docker run --rm calculator-batch:1.0
+     Mixed batch: docker run --rm -v "${PWD}:/app" calculator-batch:1.0 python batch_runner.py data/mixed.csv mixed-results-docker.csv
+- Input/output transfer:
+    Docker copies the input files into the container. A volume mount shares the project folder with the container so output files appear in the Windows project folder.
+- Mixed-run interpretation:
+    Record 2: DIVISION_BY_ZERO
+    Record 4: UNKNOWN_OPERATION
+    Record 5: INVALID_NUMBER
+    Record 8: INVALID_NUMBER
+    Processed 8 records: 4 succeeded, 4 failed.
+- Python version and Docker environment:
+    Host Python 3.15.2. Docker Desktop 4.102.0 with Docker Engine 29.10.1, using Linux containers through WSL2. The container image uses Python 3.11 via `python:3.11-slim`.
 
 ## 5. Container checks in CI during development
 
