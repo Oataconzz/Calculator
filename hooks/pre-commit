@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Run the repository quality checks before allowing a commit
+cd "$(git rev-parse --show-toplevel)"
+./check.sh
