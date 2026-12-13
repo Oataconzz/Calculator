@@ -70,14 +70,51 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: ./check.sh
+- Prerequisites and hook installation: readme.md
 
-The hook may use the same failure case as section 2 or another case. A blocked
-commit attempt has no new commit hash; identify its base commit and changes.
+- Blocked commit attempt:
+    ================================================= test session starts =================================================
+        platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\frodo\AppData\Local\Python\pythoncore-3.15-64\python.exe
+        cachedir: .pytest_cache
+        rootdir: C:\Users\frodo\Documents\skoolstuff\devops\calculator
+        collected 16 items
+
+        test_calculator.py::test_add PASSED                                                                              [  6%]
+        test_calculator.py::test_subtract PASSED                                                                         [ 12%]
+        test_calculator.py::test_divide PASSED                                                                           [ 18%]
+        test_calculator.py::test_multiply PASSED                                                                         [ 25%]
+        test_calculator.py::test_divide_uneven PASSED                                                                    [ 31%]
+        test_calculator.py::test_circleArea PASSED                                                                       [ 37%]
+        test_calculator.py::test_process_add PASSED                                                                      [ 43%]
+        test_calculator.py::test_process_subtract PASSED                                                                 [ 50%]
+        test_calculator.py::test_process_multiply PASSED                                                                 [ 56%]
+        test_calculator.py::test_process_divide PASSED                                                                   [ 62%]
+        test_calculator.py::test_process_divide_uneven PASSED                                                            [ 68%]
+        test_calculator.py::test_process_divide_by_zero PASSED                                                           [ 75%]
+        test_calculator.py::test_process_unknown_operation PASSED                                                        [ 81%]
+        test_calculator.py::test_process_invalid_number PASSED                                                           [ 87%]
+        test_calculator.py::test_process_whitespace PASSED                                                               [ 93%]
+        test_hook_failure.py::test_hook_blocks_commit FAILED                                                             [100%]
+
+        ====================================================== FAILURES =======================================================
+        _______________________________________________ test_hook_blocks_commit _______________________________________________
+
+            def test_hook_blocks_commit():
+        >       assert False
+        E       assert False
+
+        test_hook_failure.py:2: AssertionError
+        =============================================== short test summary info ===============================================
+        FAILED test_hook_failure.py::test_hook_blocks_commit - assert False
+        ============================================ 1 failed, 15 passed in 0.13s =============================================
+
+- Permitted commit after the fix:
+    added the pre-commit quality gate test
+    15 passed in 0.04s
+    7e7088545a29f00c0251af1f85f46e6d9fa9f283
+- Hook limitations and independent CI checks: 
+    The hook can be skipped or turned off, so its not completely reliable but gitHub Actions runs its own tests to make sure the changes are still checked.
 
 ## 4. Native and container batch runs
 
