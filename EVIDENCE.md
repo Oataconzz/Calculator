@@ -148,16 +148,39 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: 
+    https://github.com/Oataconzz/Calculator/actions/runs/49664034214/job/152970106696
+    5e9a593654677f7fd7bed13513300d73ba538320
+
+- Test gate, image build and smoke-test outcomes:
+    gitHub actions installed the development requirements and ran pytest 
+    docker image was built and tested locally
+    normal batch = 6 records successful
+    mixed batch =  8 records 4 were successful and 4 expected failures
+
+- Smoke fixture and expected-output check:
+    docker container was tested using data/normal.csv
+    docker container was tested using data/normal.csv
+    and data/mixed.csv
+    normal file = 6 records successful
+    The mixed file = 8 records  4 were successful and 4 failures 
+    expected errors: DIVISION_BY_ZERO, UNKNOWN_OPERATION and INVALID_NUMBER.
+
+- Failure handling:
+    If any of the tests fail github actions marks the
+    workflow as failed which stops faulty changes from
+    passing the checks the container output should also be checked against the expected results so that incorrect calculations are properly caught
+
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: [5e9a593654677f7fd7bed13513300d73ba538320]
+- Documented setup and commands tried: README.md
+- Outcome and any limitations: 
+    both batch files worked in python and docker
+    normal: 6 successful records
+    mixed: 4 successful and 4 expected failures
+    docker used python 3.11 and host used python 3.15.2
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
